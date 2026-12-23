@@ -1,0 +1,35 @@
+AUTO-ÉCOLE CASTELLANE — CLIENT LÉGER PHP (23/12/2026)
+Version réservation validée par Obed Mboma le 23/12/2026.
+
+FICHIERS CANONIQUES
+- index.php : front-office public « Votre permis, simplement. »,
+  inscription candidat avec redirection POST/session, espace élève,
+  connexion admin redirigée vers admin.php, réservation de créneaux
+  (interdite aux administrateurs), formules/tarifs dynamiques depuis
+  la table formule avec fallback tarifs statiques, IDPLANNING.
+- admin.php : back-office administration (candidats, moniteurs,
+  responsables, véhicules, leçons, plannings, examens).
+- modele/modele.class.php : Modele amélioré (charset utf8,
+  ERRMODE_EXCEPTION, selectCandidatByEmail, formules, plannings
+  DATEHEURDEBUT/DATEHEURFIN, réservation/validation,
+  verifConnexion candidat puis responsable).
+- controleur/controleur.class.php : passe-plats complet.
+- vue/vue_insert_planning.php : formulaire Ajouter/Modifier un
+  Planning, candidat optionnel = créneau libre.
+
+CORRECTIONS MINIMALES SIGNALÉES
+- vue_select_plannings : clés IDPLANNING/IDLECON/IDCANDIDAT/
+  IDMONITEUR/DATEHEURDEBUT/DATEHEURFIN/ETAT.
+- gestion_plannings : candidat vide converti en NULL.
+- SQL complété : colonnes formule, IDCANDIDAT nullable, créneaux
+  libres, casse des colonnes alignée Modele/front/vues.
+- Modele : date_et_heure_examen harmonisé (filtre/update examens).
+- Aucun compte « user » consultation seule : espace élève candidat
+  à la place. Comptes de démonstration dans le script SQL uniquement,
+  hors pages publiques.
+
+UTILISATION XAMPP
+1. Copier ce dossier dans htdocs.
+2. Importer sql/auto_ecole_251.sql dans phpMyAdmin (base
+   auto_ecole_251, root sans mot de passe par défaut dans le modèle).
+3. Site public : index.php — Back-office : admin.php

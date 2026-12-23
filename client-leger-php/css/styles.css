@@ -1,0 +1,225 @@
+/* styles.css — Auto École Castellane
+   Design noir et orange (appliqué à la demande d'Obed, 22/12/2026)
+   sur la version corrigée conforme : fond noir/anthracite,
+   accents orange, texte clair lisible. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #0d0d0f;
+    background-image: radial-gradient(ellipse at top, #1c1410 0%, #0d0d0f 60%);
+    color: #f5efe6;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    padding: 30px 20px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: #ff7a00;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 12px rgba(255, 122, 0, 0.35);
+}
+
+h2, h3 { color: #ffa040; margin: 15px 0; }
+
+a { color: #ff8c1a; }
+a:hover { color: #ffb066; }
+
+/* Barre de navigation */
+#navbar {
+    background-color: #16161a;
+    border: 1px solid #ff7a00;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 18px rgba(255, 122, 0, 0.25);
+}
+#navbar a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: #f5efe6;
+    font-size: 1.1rem;
+    position: relative;
+    transition: color 0.3s ease;
+}
+#navbar a:hover { color: #ff7a00; }
+#navbar a::after {
+    content: '';
+    position: absolute;
+    width: 0; height: 2px;
+    background-color: #ff7a00;
+    bottom: -5px; left: 0;
+    transition: width 0.3s ease;
+}
+#navbar a:hover::after { width: 100%; }
+#navbar img { vertical-align: middle; transition: transform 0.3s ease; }
+#navbar img:hover { transform: scale(1.1); }
+
+.container {
+    background-color: #16161a;
+    border: 1px solid #3a2a1a;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
+    width: 90%;
+    max-width: 1200px;
+    margin: 20px auto;
+}
+
+/* Formulaires */
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+form table { border-collapse: separate; border-spacing: 10px 12px; }
+form table td {
+    color: #f5efe6;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-align: left;
+}
+form input[type="text"], form input[type="password"], form input[type="email"],
+form input[type="number"], form input[type="date"], form input[type="tel"],
+form select, form textarea {
+    padding: 10px;
+    background-color: #1e1e24;
+    color: #f5efe6;
+    border: 1px solid #4a3421;
+    border-radius: 5px;
+    font-size: 1rem;
+    min-width: 230px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+form input[type="text"]:focus, form input[type="password"]:focus,
+form input[type="email"]:focus, form input[type="number"]:focus,
+form input[type="date"]:focus, form input[type="tel"]:focus,
+form select:focus, form textarea:focus {
+    border-color: #ff7a00;
+    box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.25);
+    outline: none;
+}
+
+/* Boutons */
+button, input[type="submit"] {
+    background-color: #ff7a00;
+    color: #14100b;
+    font-weight: bold;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+button:hover, input[type="submit"]:hover {
+    background-color: #ffa040;
+    transform: translateY(-2px);
+}
+input[type="reset"] {
+    background-color: transparent;
+    color: #ffa040;
+    border: 1px solid #ff7a00;
+    padding: 9px 18px;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+input[type="reset"]:hover { background-color: #ff7a00; color: #14100b; }
+
+.error-message { color: #ff5a3c; font-size: 0.9rem; margin-top: 10px; }
+
+/* Tableaux de données (listes) */
+table.table {
+    border-collapse: collapse;
+    margin: 10px auto;
+    background-color: #16161a;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
+}
+table.table td, table.table th {
+    border: 1px solid #3a2a1a;
+    padding: 8px 12px;
+    color: #f5efe6;
+    text-align: left;
+}
+table.table thead td, table.table thead th {
+    background-color: #ff7a00;
+    color: #14100b;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+table.table tbody tr:nth-child(even) { background-color: #1e1e24; }
+table.table tbody tr:hover { background-color: #2a1c10; }
+
+/* Footer */
+#footer {
+    background-color: #0a0a0c;
+    border-top: 2px solid #ff7a00;
+    color: #d8cfc2;
+    padding: 20px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+#footer #contact { font-size: 1.2em; margin-bottom: 20px; }
+#footer ul {
+    list-style-type: none; padding: 0; margin: 0;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+}
+#footer ul li { margin: 5px 0; }
+#footer ul li a { color: #d8cfc2; text-decoration: none; transition: color 0.3s ease; }
+#footer ul li a:hover { color: #ff7a00; }
+#footer p { margin-bottom: 10px; }
+#footer br { display: none; }
+
+@media (max-width: 768px) {
+    h1 { font-size: 2rem; }
+    #navbar a { font-size: 1rem; margin: 0 10px; }
+    .container { padding: 15px; }
+    form input[type="text"], form input[type="password"], form input[type="email"] {
+        font-size: 0.9rem; min-width: 180px;
+    }
+    button, input[type="submit"] { font-size: 0.9rem; padding: 8px 15px; }
+}
+
+/* Icônes de navigation : inversées pour rester visibles sur fond noir
+   (le logo, premier lien, garde ses couleurs) */
+#navbar a:not(:first-child) img {
+    filter: invert(1) brightness(1.15);
+}
+
+/* Adaptation recombinaison 23/12/2026 : les vues de gestion (versions
+   corrigées) s'affichent dans le back-office clair de web/index.php ;
+   texte sombre lisible, accents orange authentiques conservés. */
+.main-content { color: #1a1714; }
+.main-content h2, .main-content h3 { color: #d94f1a; }
+.main-content table { background: #fff; color: #1a1714; }
+.main-content th { background: #0f0e0d; color: #fff; }
+.main-content td { color: #1a1714; border-color: #e5ded4; }
+.main-content label, .main-content td { color: #1a1714; }
+.main-content input[type="text"], .main-content input[type="email"],
+.main-content input[type="password"], .main-content input[type="number"],
+.main-content input[type="date"], .main-content input[type="datetime-local"],
+.main-content select, .main-content textarea {
+    background: #fff; color: #1a1714; border: 1px solid #d8cfc2;
+}
+.main-content a { color: #d94f1a; }
+#footer { background: #0f0e0d; color: #f5efe6; padding: 24px 34px; }
+#footer a { color: #ffa040; }
+.main-content tr:nth-child(even) td { background: #fff; color: #1a1714; }
+.main-content tr:nth-child(odd) td { background: #fff7f0; color: #1a1714; }
+.main-content th { background: #ff7a00; color: #14100b; }

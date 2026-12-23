@@ -1,0 +1,31 @@
+Auto École Castellane — client léger PHP, version réservation (23/12/2026)
+
+Remplacement validé par Obed Mboma : Modele amélioré + Controleur
+passe-plats + front corrigé index.php (front-office) / admin.php
+(back-office) + vue formulaire planning.
+
+- Inscription candidat : redirection POST/session anti-resoumission.
+- Connexion : élève candidat vers index.php, admin responsable
+  vers admin.php. Réservation interdite aux administrateurs.
+- Formules/tarifs dynamiques depuis la table formule, fallback
+  tarifs statiques si la table est vide.
+- IDPLANNING en majuscules, DATEHEURDEBUT/DATEHEURFIN.
+- gestion_plannings : candidat vide converti en NULL (créneau libre).
+- SQL complété : colonnes formule, IDCANDIDAT nullable, créneaux
+  libres de démonstration.
+- Aucun compte « user » consultation seule dans cette version.
+  Comptes de démonstration : voir sql/auto_ecole_251.sql (hors
+  pages publiques).
+
+Utilisation XAMPP : importer sql/auto_ecole_251.sql, placer le
+dossier dans htdocs, ouvrir index.php (public) ou admin.php.
+
+Ajouts 23/12/2026 (suite) : gestion_plannings avec demandes en
+attente (valider/refuser), footer liens admin conditionnels,
+nouveau admin.php (login admin dédié, tableau de bord, sidebar
+badge en attente, pages 1-9 dont Formules), gestion_formules +
+vues formule complétées (nom, label, prix, recommande).
+Adaptations minimales signalées : liens footer/plannings vers
+admin.php, candidat vide -> NULL, examen modification mappé sur
+les champs du Modele, tampon de sortie anti « headers already
+sent », créneau refusé de nouveau réservable.
